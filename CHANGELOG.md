@@ -2,6 +2,10 @@
 
 Each section becomes the release notes that people see in the app and on the Releases page. Write them for users.
 
+## 4.12.2
+- **The third eye reports only critical problems.** A finding now has to be something that would block a release: a security hole, lost or corrupted data, a crash or wrong result on a main path, a broken build, or a performance problem that would take the app down. Refactor ideas, missing tests, "best practice" tips, hardening ideas and "might be a problem" guesses are gone, and a finding already mentioned isn't repeated. Claude no longer reads extra files to hunt for problems: the report covers the code it changed. At most 3 items; usually the answer is `No critical issues.` For a full scan, use `/project-health`.
+- The reviewer agent returns only problems that would stop a merge, no minor notes.
+
 ## 4.12.1
 - **The project has a new home: [github.com/Rasimoghlu/sarkhans-claude-starter](https://github.com/Rasimoghlu/sarkhans-claude-starter).** The project site is now at [rasimoghlu.github.io/sarkhans-claude-starter](https://rasimoghlu.github.io/sarkhans-claude-starter/). The app checks for updates there, and the download links, install command and plugin marketplace point to the new address. Old links keep redirecting, but if you added the plugin marketplace, add it again with `claude plugin marketplace add Rasimoghlu/sarkhans-claude-starter`.
 
