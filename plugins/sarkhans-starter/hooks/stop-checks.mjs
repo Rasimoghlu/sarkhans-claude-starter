@@ -157,15 +157,15 @@ if (needsReport) {
       "### Third eye\n" +
         "- ✅ Found & fixed: <problem — file:line — what was changed>\n" +
         "- ⚠️ Found, not fixed: <problem — file:line — impact — proposed fix>\n" +
-        "- 🔍 Unverified risk: <a real risk of this change that could not be checked>\n" +
-        "Serious problems only (security, data loss, wrong results, crashes, broken build, serious performance), at most 5, empty lines left out.",
+        "- 🔍 Unverified: <a part of this change that could break production and could not be tested>\n" +
+        "Critical problems only (security hole, data loss, crash or wrong result, broken build, production-breaking performance), at most 3, empty lines left out. No style, refactors, missing tests or \"might be\" guesses.",
     );
   }
   if (missing.length) {
     fail(
       "stop-checks: code changed but your final report is incomplete. End your reply with:\n\n" +
         missing.join("\n\n") +
-        "\n\nOnly list what really happened. If nothing serious was found, the Third-eye section is one line: `No critical issues.`",
+        "\n\nOnly list what really happened. If nothing critical was found, the Third-eye section is one line: `No critical issues.`",
     );
   }
   state.lastReported = fingerprint;
