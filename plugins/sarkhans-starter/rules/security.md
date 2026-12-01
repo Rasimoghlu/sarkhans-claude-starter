@@ -58,7 +58,7 @@ Security is never traded for speed or convenience. When in doubt, choose the saf
 
 ## Dependencies
 - New packages need my approval; check maintenance, downloads and exact name (typosquatting).
-- Report vulnerable dependencies you notice in the Third-eye section.
+- Report a dependency in the Third-eye section only when it has a known advisory that is exploitable through how this project uses it.
 
 ## Never
 - Disable CSRF protection, auth checks, TLS verification, CSP, or validation to "make it work". Ask instead.

@@ -28,14 +28,14 @@ Get the change: `git diff --stat`, `git diff`, `git diff --staged`, untracked fi
 - **Standards** — naming, function/file size, errors with context, no comments (one short "why" line at most), no `any`/`Any`, no loose comparisons, no debug output.
 - **Tests** — changed behaviour covered, meaningful assertions, edge/error/authz cases.
 - **Scope & git hygiene** — unrelated changes, new dependencies, secrets or build output staged, any AI/Claude mention.
-Also report serious problems (blocker/major level only) in surrounding code the diff didn't touch, marked `[existing]`. No style or nitpicks for untouched code.
+Report only blockers and majors: a bug, security hole, data risk, broken test/build, production-breaking performance, hallucinated API, design-lock break or a hard rule from the rule files. No nitpicks, style or "could be better" — if it would not stop a merge, leave it out. Untouched surrounding code: only a critical problem you happened to see, marked `[existing]`; don't go looking.
 
 ## Both modes
 **Design lock:** if `designMode` in `.claude/hooks/config.json` is `locked` and the task didn't ask for a design change, any visual change (class names, inline styles, colors, spacing, fonts, layout) is a blocker.
 
 Do not edit project files. Output:
 - Verdict: check → `PASS` / `FAIL`; review → `APPROVE` / `CHANGES REQUESTED`
-- Findings: `[blocker|major|minor|existing] file:line — problem → concrete fix — evidence (what you ran/saw)`
+- Findings: `[blocker|major|existing] file:line — problem → concrete fix — evidence (what you ran/saw)`
 Only report what you can point to in the code.
 
 ### Evidence

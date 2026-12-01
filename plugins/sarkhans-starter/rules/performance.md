@@ -48,4 +48,4 @@ Every change must not make latency, memory, query count or bundle size worse wit
 - Targets: LCP < 2.5s, INP < 200ms, CLS < 0.1.
 
 ## In your Third-eye report
-Mention serious performance problems with real impact (N+1, unbounded queries, missing indexes on hot paths, missing timeouts, blocking I/O, oversized bundles) even if outside the task. No micro-optimizations.
+Only performance problems that would hurt production at real data sizes (N+1 or unbounded query on a real list, missing index on a hot query, no timeout on an external call in a request path, a leak). No micro-optimizations, no "could be faster".
