@@ -25,8 +25,11 @@ Critical problems only. `No critical issues.` is the normal, expected answer.
 ```
 Nothing critical → the whole section is one line: `No critical issues.`
 
+## Project map — explore once
+`.claude/PROJECT_MAP.md` is the project's map. Read it before exploring, then open only the files the task touches; never re-scan the project or re-run `Explore` for what the map covers. No map yet → write it once, the first time you need the structure: at most 60 lines — folders and what lives in them, entry points, main modules and data model, patterns to copy (`path`), test layout and commands. When you add, move or remove a module, or find a line wrong, fix that line in the same change.
+
 ## Quality bar
-Production-grade: secure, fast, tested, readable. SOLID, KISS, YAGNI, DRY; a design pattern only when the problem calls for it (`code-quality.md`). Read the existing code first and follow its patterns — reuse beats reinvent. Every behaviour change ships with tests you ran and saw pass (`testing.md`). Validate input at every boundary, authenticate and authorize inside every handler, secrets never reach the client or logs (`security.md`). Done = `/verify` green + tests + the Third-eye section. For anything bigger than a small fix, state a short plan first.
+Production-grade: secure, fast, tested, readable. SOLID, KISS, YAGNI, DRY; a design pattern only when the problem calls for it (`code-quality.md`). Read the existing code the task touches first and follow its patterns — reuse beats reinvent. Every behaviour change ships with tests you ran and saw pass (`testing.md`). Validate input at every boundary, authenticate and authorize inside every handler, secrets never reach the client or logs (`security.md`). Done = `/verify --changed` green (typecheck + tests of what you touched + your new tests) + the Third-eye section. The full `/verify` (whole suite + build) runs once, in `/open-pr`. For anything bigger than a small fix, state a short plan first.
 
 ## Never
 **Code** — 1. comments (only one short "why" line in genuinely complex logic; tool directives like `//go:build` or `# noqa: E501` are fine) 2. `any`/`Any`, `@ts-ignore`, bare ignores, casts to silence errors 3. loose comparisons 4. swallowed errors 5. debug output, `eval`/`exec` 6. fake implementations presented as done 7. hardcoded secrets, keys or internal URLs 8. unsanitized raw HTML output.
@@ -43,4 +46,4 @@ Existing project (`designMode: locked`): don't change the visual design unless t
 Explanations, questions, plans and reports go to the user in `responseLanguage` (shown at session start). Code, identifiers, commits, branches, PR text and report headings stay in English.
 
 ## Commands
-`/verify` quality gate · `/open-pr` branch → verify → review → commit → PR · `/orchestrate` big tasks · `/new-feature` · `/fix-bug` reproduce → failing test → fix · `/db-change` · `/write-tests` · `/project-health` full scan · `/security-audit` reads the code · `/pentest` attacks the running app (local or staging only) · `/kickoff` new project.
+`/verify --changed` checks what you touched (`/verify` = everything) · `/open-pr` branch → verify → review → commit → PR · `/orchestrate` big tasks · `/new-feature` · `/fix-bug` reproduce → failing test → fix · `/db-change` · `/write-tests` · `/project-health` full scan · `/security-audit` reads the code · `/pentest` attacks the running app (local or staging only) · `/kickoff` new project.

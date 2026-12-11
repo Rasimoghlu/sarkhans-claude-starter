@@ -27,4 +27,4 @@ If not possible, say so and rely on the code review.
 ## 3. Report
 Group findings as **Must fix** (a11y blockers, broken states, layout bugs) / **Should fix** / **Nice to have**, each with file:line and the concrete change. Ask before applying fixes unless the user already asked for them.
 
-If you applied fixes, run `/sarkhans-starter:verify` and end with the `### Third eye` section.
+If you applied fixes, run `/sarkhans-starter:verify --changed` and end with the `### Third eye` section.

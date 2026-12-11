@@ -37,4 +37,4 @@ Ask for confirmation or changes. Iterate until the user agrees.
 3. If the design skill expects its own brief (e.g. `DESIGN.md`/`PRODUCT.md`), create it from the same decisions.
 4. Propose the first task (usually the app shell + design tokens + one core screen) and start it when the user says go (with `/sarkhans-starter:orchestrate` if it spans several areas).
 
-End with a short summary and `### Third eye` (risks, open questions).
+End with a short summary: decisions, open questions and the first task (open questions also go into `KICKOFF.md`). Then `### Third eye` with critical problems only — usually `No critical issues.`; risks and open questions are not Third-eye findings.

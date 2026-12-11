@@ -15,6 +15,6 @@ Target: $ARGUMENTS
    - mock only at external boundaries; real logic inside; deterministic time/random.
 4. **Run them** with the project's runner. For a bug: show the regression test failing before the fix and passing after.
 5. **Check quality:** would the test fail if the behaviour broke? Remove tests that only assert mocks.
-6. Run `/verify`. Report: tests added (names), the real runner summary line, behaviours still uncovered, bugs found. End with `### Third eye`.
+6. Run `/verify --changed`. Report: tests added (names), the real runner summary line, behaviours still uncovered, bugs found. End with `### Third eye`.
 
 For a large test effort across many modules, use `/orchestrate` with `test-writer` agents.

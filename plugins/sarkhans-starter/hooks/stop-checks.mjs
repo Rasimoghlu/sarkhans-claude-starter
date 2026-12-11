@@ -1,10 +1,10 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import {
   readInput, loadConfig, block, ok, projectDir, run, tail, readText,
-  readPackageJson, detectPackageManager, findTool, pythonInterpreter, lastAssistantText, runStack,
+  readPackageJson, detectPackageManager, findTool, pythonInterpreter, lastAssistantText, runStack, tscIncrementalArgs,
 } from "./lib.mjs";
 
 const THIRD_EYE_HEADING = /#{2,4}\s*(Üçüncü göz|Ucuncu goz|Third eye)/i;
@@ -68,15 +68,17 @@ function typecheckTs() {
   const pkg = readPackageJson();
   if (pkg?.scripts?.typecheck) return run(detectPackageManager(), ["run", "typecheck"], { timeoutMs: TIMEOUT });
   const tsc = findTool("tsc", { localOnly: true });
-  return tsc ? run(tsc, ["--noEmit", "--pretty", "false"], { timeoutMs: TIMEOUT }) : null;
+  return tsc ? run(tsc, ["--noEmit", "--pretty", "false", ...tscIncrementalArgs()], { timeoutMs: TIMEOUT }) : null;
 }
 
 function typecheckGo() {
-  if (!byExt(/\.go$/).length || !existsSync(join(projectDir, "go.mod"))) return null;
+  const goFiles = byExt(/\.go$/);
+  if (!goFiles.length || !existsSync(join(projectDir, "go.mod"))) return null;
   const spec = { host: findTool("go"), container: "go" };
   const build = runStack("go", spec, ["build", "./..."], { timeoutMs: TIMEOUT });
   if (build.code !== 0 || build.timedOut || build.skipped) return build;
-  return runStack("go", spec, ["vet", "./..."], { timeoutMs: TIMEOUT });
+  const packages = [...new Set(goFiles.map((file) => (dirname(file) === "." ? "." : `./${dirname(file)}`)))];
+  return runStack("go", spec, ["vet", ...packages], { timeoutMs: TIMEOUT });
 }
 
 function typecheckPhp() {
@@ -156,7 +158,7 @@ if (needsReport) {
     missing.push(
       "### Third eye\n" +
         "- ✅ Found & fixed: <problem — file:line — what was changed>\n" +
-        "- ⚠️ Found, not fixed: <problem — file:line — impact — proposed fix>\n" +
+        "- ⚠️ Found, not fixed: <problem — file:line — what breaks — proposed fix>\n" +
         "- 🔍 Unverified: <a part of this change that could break production and could not be tested>\n" +
         "Critical problems only (security hole, data loss, crash or wrong result, broken build, production-breaking performance), at most 3, empty lines left out. No style, refactors, missing tests or \"might be\" guesses.",
     );

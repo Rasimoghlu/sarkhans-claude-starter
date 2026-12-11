@@ -18,8 +18,8 @@ Follow every step in order. Stop and report if any step fails — never skip one
 - If already on a feature branch, stay on it.
 
 ## 3. Quality gate
-- Run `/sarkhans-starter:verify` (full, without `--quick`). Everything must pass. Fix failures at the root cause — directly when small, otherwise through the owning specialist; never weaken checks.
-- Run the `reviewer` agent in review mode on the whole diff. Fix every `blocker` and `major` finding (directly or through the owning specialist), then re-run `/sarkhans-starter:verify`.
+- Run the `reviewer` agent in review mode on the whole diff. Fix every `blocker` and `major` finding (directly or through the owning specialist).
+- Then run `/sarkhans-starter:verify` (full, no flag) — the one full run of the task: whole test suite and build. Everything must pass. Fix failures at the root cause — directly when small, otherwise through the owning specialist; never weaken checks — and re-run it.
 
 ## 4. Commit
 - Group changes into logical commits. Third-eye side-fixes get their own commit (`fix:` / `perf:` / `security:` / `refactor:`).

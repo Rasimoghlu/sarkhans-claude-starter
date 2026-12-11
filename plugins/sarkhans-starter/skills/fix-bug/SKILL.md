@@ -36,7 +36,7 @@ Follow every step in order. Never claim a fix you didn't watch work.
 ## 6. Verify
 - The regression test now passes; show the runner's summary line.
 - Repeat the original reproduction from step 2 and confirm the bug is gone.
-- `/sarkhans-starter:verify` (full) until green. For a non-trivial fix, run the `reviewer` agent on the diff.
+- `/sarkhans-starter:verify --changed` until green (the related tests and the new regression test; the full suite runs in `/sarkhans-starter:open-pr`). For a non-trivial fix, run the `reviewer` agent on the diff.
 
 ## 7. Report
-In the response language: the cause (file:line), the fix, the test that guards it, other places with the same problem, anything left open. End with `### Third eye`.
+In the response language: the cause (file:line), the fix, the test that guards it, other places with the exact same mistake (one targeted search for the same pattern, not a general audit), anything left open. End with `### Third eye`.

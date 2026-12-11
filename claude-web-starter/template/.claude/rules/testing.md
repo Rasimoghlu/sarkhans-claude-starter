@@ -54,4 +54,7 @@ paths:
 - Report test results you did not see in actual command output. Paste the summary line (e.g. `42 passed`).
 - Write tests that only assert mocks were called, or that pass regardless of the implementation.
 
-Use `/write-tests` for a structured test-writing workflow; `/verify` runs the suites.
+## How much to run
+While working and to finish a task: `/verify --changed` — the tests related to the files you changed plus the tests you added. The whole suite runs once, in `/open-pr` (or when the user asks). Never re-run the full suite after every edit.
+
+Use `/write-tests` for a structured test-writing workflow.

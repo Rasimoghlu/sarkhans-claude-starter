@@ -40,4 +40,5 @@ Priority: P0 (security/data loss/broken build) → P1 (bugs, serious perf) → P
 ## 5. Fix
 - Fix the low-risk items immediately (types, empty catches, debug leftovers, comments, obvious bugs), each group in its own focused change, then run `/sarkhans-starter:verify`.
 - For risky items (behaviour/API changes, schema, dependencies, large refactors) list the proposed fix and ask the user.
-- End with the `### Third eye` section.
+- Create or refresh `.claude/PROJECT_MAP.md` from what this scan learned (format in `core.md`), so later tasks don't scan again.
+- End with the `### Third eye` section: P0 items only (fixed or still open), most severe first, at most 3 — everything else is in the report file. No P0 → `No critical issues.`

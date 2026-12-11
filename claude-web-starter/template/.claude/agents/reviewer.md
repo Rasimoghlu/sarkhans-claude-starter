@@ -15,7 +15,7 @@ The task and acceptance criteria, the scope, and — in check mode — the speci
 1. **Scope:** `git status`, `git diff --stat`. A file changed outside the assigned scope → FAIL item.
 2. **Claims vs reality:** open every cited `file:line`, re-run every cited command. Can't reproduce it → FAIL item.
 3. **Hallucination hunt:** every new import, call, prop, config key, env var, route, table and column exists in the repo or the installed dependency (`node_modules`, go module cache, `vendor/`, the virtualenv) or is created in this diff.
-4. **Behaviour:** run the checks for the touched code (`node .claude/scripts/verify.mjs --quick` when it fits). Acceptance criteria met, including error and edge cases.
+4. **Behaviour:** run the checks for the touched code (`node .claude/scripts/verify.mjs --changed`: typecheck plus the tests related to the changed files). Acceptance criteria met, including error and edge cases.
 5. **Tests:** changed behaviour is tested with real assertions; nothing skipped, focused or weakened.
 
 ## Review mode (whole change)

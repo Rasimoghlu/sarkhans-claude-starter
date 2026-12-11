@@ -45,6 +45,9 @@ const lines = [
   `LANGUAGE: write everything for the user in ${config.responseLanguage || "English"}; code, commits, branches, PR text and report headings stay in English.`,
   MODES[mode] || MODES.balanced,
   ...phaseLines(),
+  existsSync(join(projectDir, ".claude", "PROJECT_MAP.md"))
+    ? "PROJECT MAP: .claude/PROJECT_MAP.md — read it instead of exploring the project; open only the files the task touches."
+    : "PROJECT MAP: none yet — write .claude/PROJECT_MAP.md once, the first time you need the project's structure (format in the core rules).",
 ];
 
 if (pluginMode) {
