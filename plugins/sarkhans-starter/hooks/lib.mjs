@@ -195,8 +195,11 @@ export function pythonInterpreter() {
   return findTool("python3") || findTool("python");
 }
 
-export function localBin(name) {
-  return findTool(name, { localOnly: true });
+export function tscIncrementalArgs() {
+  const dir = join(tmpdir(), "claude-hooks");
+  mkdirSync(dir, { recursive: true });
+  const id = createHash("sha1").update(projectDir).digest("hex").slice(0, 12);
+  return ["--incremental", "--tsBuildInfoFile", join(dir, `tsc-${id}.tsbuildinfo`)];
 }
 
 export function run(cmd, args, { timeoutMs = 120_000, env = {}, input } = {}) {

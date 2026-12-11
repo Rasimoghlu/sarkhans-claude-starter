@@ -38,7 +38,9 @@ How much the hooks steer Claude is a **preset** (app: project panel → **Claude
 | **Standard** (default) | up to 3 code files per request, then it must hand the rest to agents | changes of 30+ lines | on |
 | **Strict** | never — every change goes through `/orchestrate` | every change | on |
 
-Bigger work runs through `/orchestrate`: Explore → `architect` plan → specialists in parallel (`backend-dev`, `frontend-dev`, `db-engineer`, `implementer`, `test-writer`) → `reviewer` checks each slice → `/verify` → `data-architect` / `reviewer` / `security-auditor` → fix loop → report with `### Agents` and `### Third eye`. Agents must end with `### Evidence` (hook-enforced). Schema changes always need a `data-architect` review, in every preset except Lite.
+Bigger work runs through `/orchestrate`: project map (Explore only for what it doesn't cover) → `architect` plan → specialists in parallel (`backend-dev`, `frontend-dev`, `db-engineer`, `implementer`, `test-writer`) → `reviewer` checks each slice → `/verify --changed` → `data-architect` / `reviewer` / `security-auditor` → fix loop → report with `### Agents` and `### Third eye`. Agents must end with `### Evidence` (hook-enforced). Schema changes always need a `data-architect` review, in every preset except Lite.
+
+**Fast by default.** Claude learns the project once and writes `.claude/PROJECT_MAP.md` (folders, entry points, main modules, patterns, tests); later tasks read the map and open only the files they touch. While working, `/verify --changed` typechecks the project incrementally and runs only the tests related to the changed files plus the new ones (Vitest `related`, Jest `--findRelatedTests`, changed Go packages, PHP/Python tests that mention the changed code), with no build. The full suite and build run once, in `/open-pr`.
 
 `reviewer`, `architect`, `data-architect` and `security-auditor` keep a **project memory** (`.claude/agent-memory/`): conventions, decisions and recurring mistakes they learn carry over to the next session. A hook keeps them read-only everywhere else. `/security-audit` runs in its own agent context, so the long audit doesn't fill your conversation.
 

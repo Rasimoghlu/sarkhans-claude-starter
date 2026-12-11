@@ -33,6 +33,24 @@ grep -q "The working rules, agents and skills live in" "$WORK/fresh/CLAUDE.md" |
 [ ! -e "$HOME/.claude" ] || fail "install wrote to ~/.claude"
 pass "fresh install"
 
+evidence_exit() {
+  printf '{"type":"assistant","message":{"content":[{"type":"text","text":"done"}]}}\n' > "$WORK/agent.jsonl"
+  printf '{"agentType":"%s"}' "$1" > "$WORK/agent.meta.json"
+  local code=0
+  echo "{\"agent_transcript_path\":\"$WORK/agent.jsonl\"}" | CLAUDE_PROJECT_DIR="$WORK/fresh" node "$WORK/fresh/.claude/hooks/subagent-evidence.mjs" >/dev/null 2>&1 || code=$?
+  echo "$code"
+}
+[ "$(evidence_exit frontend-dev)" = "2" ] || fail "starter agent without Evidence was not sent back"
+[ "$(evidence_exit Explore)" = "0" ] || fail "built-in agent was asked for Evidence"
+pass "evidence check only for the starter's agents"
+
+(cd "$WORK/fresh" && CLAUDE_PROJECT_DIR="$WORK/fresh" node .claude/scripts/verify.mjs --changed | grep -q "no changed files") || fail "verify --changed with no changes"
+mkdir -p "$WORK/fresh/src" && echo 'export const a = 1' > "$WORK/fresh/src/orders.ts"
+scoped="$(cd "$WORK/fresh" && CLAUDE_PROJECT_DIR="$WORK/fresh" node .claude/scripts/verify.mjs --changed || true)"
+echo "$scoped" | grep -q "Scope: --changed (1 changed file" || fail "verify --changed did not scope to the changed file"
+rm -rf "$WORK/fresh/src"
+pass "verify --changed"
+
 check_stack_rules() {
   local name="$1" rule="$2"
   shift 2

@@ -30,4 +30,4 @@ authenticate → authorize (this user, this resource) → validate input → cal
 - [ ] No business logic or raw queries in the handler; dependencies injected
 - [ ] Tests: success, invalid input, 401, 403 (and 404 where relevant), run and green
 - [ ] Every API/package used verified to exist in the installed version — no guessed imports or methods
-- [ ] `/verify` passes; `### Third eye` written
+- [ ] `/verify --changed` passes; `### Third eye` written

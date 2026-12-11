@@ -32,7 +32,7 @@ if (designLocked && STYLE_FILE.test(rel)) {
     block(
       `BLOCKED (design-guard): ${rel} is a style/design file and the design of this existing project is LOCKED.\n` +
         "Do not change the visual design unless the user asked for it. Reuse the existing components, classes and tokens for functional UI work.\n" +
-        "If a design change is really needed, describe it in the Third-eye section and ask the user — their next message asking for the design change unlocks it.",
+        "If the current design blocks users (unreadable text, broken layout, unusable control), report it in the Third-eye section and ask. Any other design change waits until the user asks for it — their next message asking for a design change unlocks it.",
     );
   }
 }

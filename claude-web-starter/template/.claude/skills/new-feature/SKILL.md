@@ -11,7 +11,7 @@ Size it first. One area and a few files → do it yourself, step by step. Severa
 
 ## 1. Understand — no code yet
 - Restate the feature in 2–3 sentences and list acceptance criteria.
-- Find related code: similar features, existing components/partials, validation schemas, services, repositories, config module, tests.
+- Find related code: start from `.claude/PROJECT_MAP.md`, then open only the files this feature touches — similar features, existing components/partials, validation schemas, services, repositories, config module, tests. Don't scan the whole project.
 - If anything is ambiguous (who can access it, error behaviour, empty states), ask now — max 3 focused questions.
 
 ## 2. Verify facts — never guess
@@ -38,6 +38,6 @@ Size it first. One area and a few files → do it yourself, step by step. Severa
 Self-explanatory code, no comments. While working, fix critical problems you happen to see in the code you touch (third eye: security holes, data loss, crashes or wrong results, production-breaking performance). Don't go looking for more.
 
 ## 5. Finish
-- `/verify` (full) until green. For non-trivial changes run the `reviewer` agent on the diff.
+- `/verify --changed` until green: tests of the code you touched plus your new tests. The full suite runs once, in `/open-pr`. For non-trivial changes run the `reviewer` agent on the diff.
 - Summarize in the response language: what was built, files changed, how to try it, what is left open.
 - End with `### Third eye`.

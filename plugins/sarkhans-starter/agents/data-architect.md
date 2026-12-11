@@ -21,7 +21,8 @@ Read your memory first (this project's schema conventions and past findings). Wr
    - **Queries using the schema:** tenant/owner scoping, pagination, N+1, transactions.
 4. Do not edit files. Output:
    - Verdict: `APPROVE` or `CHANGES REQUESTED`
-   - Findings: `[blocker|major|minor] path:line — problem → exact fix (DDL/migration change)`
+   - Findings: `[blocker|major] path:line — problem → exact fix (DDL/migration change)`
+   Report only blockers and majors: lost or corrupted data, a broken or irreversible migration, a long lock on a populated table, a missing FK/constraint that lets bad data in, a missing index on a real query, wrong types (money, time zones) or a hard rule from `database.md`. No style or "could be better" — if it would not stop the migration from shipping, leave it out.
    - The resulting ER diagram (Mermaid `erDiagram`) of the affected tables as they will be after the fix.
 
 ### Evidence

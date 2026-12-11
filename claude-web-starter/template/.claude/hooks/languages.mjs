@@ -446,6 +446,8 @@ function rustEdition(filePath) {
   return "2021";
 }
 
+const MID_EDIT_ESLINT_RULES = /\s(no-unused-vars|@typescript-eslint\/no-unused-vars|unused-imports\/no-unused-(imports|vars)|no-undef|react\/jsx-no-undef)$/;
+
 export function formatAndLint(lang, filePath, config) {
   const problems = [];
   const report = (label, out) => problems.push(`${label}:\n${tail(out, 25).replace(/^/gm, "      ")}`);
@@ -459,8 +461,11 @@ export function formatAndLint(lang, filePath, config) {
     const eslint = config.lintOnEdit && findTool("eslint", { localOnly: true });
     if (eslint) {
       const r = run(eslint, ["--fix", filePath], { timeoutMs: 60_000 });
-      const ignoredOnly = /File ignored/i.test(r.out) && !/\d+:\d+\s+(error|warning)/.test(r.out);
-      if (r.code === 1 && !ignoredOnly) report("ESLint errors remain after --fix", r.out);
+      const errors = r.out.split(/\r?\n/).filter((line) => /^\s*\d+:\d+\s+error\b/.test(line));
+      const blocking = errors.filter((line) => !MID_EDIT_ESLINT_RULES.test(line.trim()));
+      const ignoredOnly = /File ignored/i.test(r.out) && !errors.length;
+      if (r.code === 1 && blocking.length) report("ESLint errors remain after --fix", blocking.join("\n"));
+      else if (r.code === 1 && !errors.length && !ignoredOnly) report("ESLint errors remain after --fix", r.out);
     }
   }
 
